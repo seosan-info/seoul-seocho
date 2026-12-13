@@ -2,3 +2,5 @@ raw/hira/
 raw/*.log
 build/__pycache__/
 __pycache__/
+raw/verify*.json
+raw/*_final.*
