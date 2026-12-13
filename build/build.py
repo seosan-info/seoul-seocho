@@ -108,6 +108,13 @@ def main():
             if _mob.search((_s.get('tel') or '').replace('-', '')):
                 _s['tel'] = ''
 
+    # 병의원·약국 지도 버튼 — 카카오맵 place id 가 있으면 장소 링크, 없으면 이름 검색 링크
+    _km = json.load(open(os.path.join(BASE, 'raw', 'kakao_match.json'), encoding='utf-8'))
+    for _p in clinics:
+        _pid = _km.get(_p['n'])
+        _p['kakao'] = (f"https://place.map.kakao.com/{_pid}" if _pid else
+                       'https://map.kakao.com/?q=' + urllib.parse.quote(f"{_p['n']} {_p.get('jibun') or ''}"))
+
     places = shops
     months = []
     for e in events:

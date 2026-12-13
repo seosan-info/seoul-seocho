@@ -23,6 +23,7 @@ for p in places:
     need(not re.search(r'(?<!\d)010-\d{4}-\d{4}', p.get('tel') or ''), f'개인 휴대전화 {p.get("n")}')
     need('@' not in json.dumps(p, ensure_ascii=False), f'이메일 {p.get("n")}')
     need('undefined' not in json.dumps(p, ensure_ascii=False), f'undefined {p.get("n")}')
+    need(str(p.get('kakao','')).startswith('http') and str(p.get('naver','')).startswith('http'), f'지도 링크 누락 {p.get("n")}')
 
 # 2) 나들이
 for k in kids:
