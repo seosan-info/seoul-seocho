@@ -1762,13 +1762,14 @@ def _routes_sections(bus):
 def build_bus_page(site: Site, tabs: list):
     path = "guide/bus/"
     secs = _routes_sections(site.bus) + routes_json_sections(site.routes_json)
-    title = f"{site.label} 버스노선표 — 시내·마을버스 노선과 정류장 순서 | {site.label} 생활정보"
-    desc = (f"{site.label}를 지나는 시내·마을·광역버스 노선과 노선별 정류장 순서를 정리했습니다. "
-            f"공개자료에 첫차·막차 시각이 없어 정류장 순서와 방면을 싣고, 도착 시각은 실시간 도착에서 확인하도록 안내합니다.")
-    h1 = f"{site.label} 버스노선표 — 시내·마을버스 노선·정류장"
-    lead = (f"{site.label}를 지나는 시내·마을·광역버스 노선과 노선별 정류장 순서입니다. "
-            f"경기버스정보 공개자료(2026-12-12)의 정류장 순서·좌표를 그대로 옮겼고, "
-            f"공개자료에 첫차·막차 시각이 없어 운행 시각은 싣지 않았습니다. 실시간 도착은 원본 사이트의 버스노선표에서 확인할 수 있습니다.")
+    title = f"{site.label} 버스·지하철 안내 — 서울 버스 노선·지하철역·남부터미널 | {site.label} 생활정보"
+    desc = (f"{site.label}를 지나는 서울 간선·지선·마을·광역 버스 노선과 서초구 지하철역, "
+            f"서울남부터미널 시외버스 노선을 정리했습니다. 첫차·막차와 배차 간격은 서울시 버스정보와 역 안내에서 확인하세요.")
+    h1 = f"{site.label} 버스·지하철 안내"
+    lead = (f"{site.label}를 지나는 서울 버스 노선 목록과 서초구 지하철역(2·3·7·9호선·신분당선), "
+            f"서울남부터미널에서 출발하는 시외버스 노선입니다. "
+            f"노선 목록은 카카오맵 버스 검색(2026-12-13, 서초역 반경 1km) 기준이고, "
+            f"첫차·막차와 배차 간격은 서울시 버스정보(bus.seoul.go.kr)에서 확인하세요.")
     body = []
     for t, note, html in secs:
         body.append(f"<h2>{esc(t)}</h2>")
