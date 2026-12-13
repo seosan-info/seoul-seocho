@@ -2661,7 +2661,7 @@ function renderCity(){
   const rows = BUS.city || [];
   el.count.innerHTML = `<span class="where">서초 버스</span> <b>${rows.length}</b>개 노선을 정리했습니다`;
   const cards = rows.map(cityRouteCard).join('');
-  el.list.innerHTML = nsShell()
+  el.list.innerHTML = (NS_HUBS.length ? nsShell() : '')
     + `<h2 class="grp" style="--tint:#e8f1f6;--c:#2f6b8f"><span class="gi">${svg('bus')}</span>서초 버스 ${rows.length}개 노선<span class="gn">정류장 순서</span><span class="rule"></span></h2>`
     + TERM_NOTE
     + `<p class="nstop-guide" style="margin:0 0 10px">${B_NOTE_CITY}</p>`
@@ -3538,16 +3538,7 @@ const NS_DEF = { lat: 37.4835872, lng: 127.0326987 };   /* 서초구청 */
 const NS_CITY = "11";
 const NS_DEF_LABEL = '서초구청';
 /* 주요 거점 칩 — 화면에는 알기 쉬운 이름을, 조회에는 TAGO 정류장 이름을 쓴다 */
-const NS_HUBS = [
-  { t:'양재역', ns:['양재역1번출구.부림동주민센터','양재역3번출구.부림동주민센터','양재역'] },
-  { t:'정부서초청사역', ns:['정부서초청사역2번출구','정부서초청사역5번출구','정부서초청사역10번출구.시민회관','정부서초청사역'] },
-  { t:'서초구청', ns:['서초구청'] },
-  { t:'서초중앙공원', ns:['서초중앙공원.KT서초지사','서초중앙공원'] },
-  { t:'문원동', ns:['서초구문원도서관.문원동버스종점','문원초등학교.별양동주민센터'] },
-  { t:'주암동', ns:['주암동','원주암','광창마을'] },
-  { t:'렛츠런파크', ns:['렛츠런파크(경마공원)북문','경마공원역1번출구'] },
-  { t:'관문체육공원', ns:['관문체육공원.서초성당','관문체육공원'] }
-];
+const NS_HUBS = [];
 const nsEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const nsPad = n => (n < 10 ? '0' : '') + n;
 function nsClock(){ const d = new Date(Date.now() + 9 * 3600 * 1000); return nsPad(d.getUTCHours()) + ':' + nsPad(d.getUTCMinutes()); }

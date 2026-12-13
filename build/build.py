@@ -214,6 +214,13 @@ def main():
     tpl = tpl.replace('데이터 출처: 건강보험심사평가원 · 국토교통부(TAGO)',
                       '데이터 출처: 건강보험심사평가원 · 카카오맵 · 서울시 버스정보')
 
+    # 서울은 TAGO 도시코드가 없어 정류장 실시간을 못 붙인다 → 실시간 블록을 숨긴다
+    tpl = tpl.replace("el.list.innerHTML = nsShell()\n    + `",
+                      "el.list.innerHTML = (NS_HUBS.length ? nsShell() : '')\n    + `")
+
+    # 서울은 TAGO 도시코드가 없어 정류장 실시간 목록을 비운다(블록도 숨김)
+    tpl = re.sub(r'const NS_HUBS = \[.*?\n\];', 'const NS_HUBS = [];', tpl, flags=re.S)
+
     # 데이터 주입
     tpl = tpl.replace('const DATA = __DATA__;',
                       'const DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
