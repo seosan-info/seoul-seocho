@@ -1,0 +1,96 @@
+{
+ "widths": {
+  "384": [
+   384,
+   384
+  ],
+  "390": [
+   390,
+   390
+  ]
+ },
+ "tabs": {
+  "384": 9,
+  "390": 9
+ },
+ "tabcards": {
+  "384": {
+   "🏥 병의원·약국": 1939,
+   "🛒 마트·편의": 613,
+   "💪 운동·체육": 621,
+   "🛝 놀이터·키즈": 149,
+   "🚗 나들이": 1381,
+   "🎉 축제·공연": 18,
+   "🎁 내주변할인": 44,
+   "🚌 버스노선표": 30,
+   "실시간핫딜": 12
+  },
+  "390": {
+   "🏥 병의원·약국": 1939,
+   "🛒 마트·편의": 613,
+   "💪 운동·체육": 621,
+   "🛝 놀이터·키즈": 149,
+   "🚗 나들이": 1381,
+   "🎉 축제·공연": 18,
+   "🎁 내주변할인": 44,
+   "🚌 버스노선표": 30,
+   "실시간핫딜": 12
+  }
+ },
+ "errors": [
+  {
+   "width": 384,
+   "console": [],
+   "pageerror": []
+  },
+  {
+   "width": 390,
+   "console": [],
+   "pageerror": []
+  }
+ ],
+ "pages": {
+  "/guide/": 200,
+  "/guide/dong/": 200,
+  "/guide/dong/seocho-dong/": 200,
+  "/guide/dong/bangbae-dong/": 200,
+  "/guide/dong/banpo-dong/": 200,
+  "/guide/dong/jamwon-dong/": 200,
+  "/guide/dong/yangjae-dong/": 200,
+  "/guide/hospital/": 200,
+  "/guide/mart/": 200,
+  "/guide/sports/": 200,
+  "/guide/kids/": 200,
+  "/guide/trip/": 200,
+  "/guide/event/": 200,
+  "/guide/deal/": 200,
+  "/guide/bus/": 200,
+  "/sitemap.xml": 200,
+  "/robots.txt": 200,
+  "/manifest.json": 200,
+  "/sw.js": 200,
+  "/data-clinic.js": 200,
+  "/banner.jpg": 200,
+  "/og.jpg": 200,
+  "/icon-192.png": 200,
+  "/icon-512.png": 200,
+  "/.nojekyll": "ERR:HTTP Error 404: File not found"
+ },
+ "undef": 0,
+ "nan": 0,
+ "tel010": 0,
+ "seosan": 0,
+ "geo": {
+  "384": {
+   "modal": true,
+   "msg": "위치 권한이 거부되어 기본 순서로 보여드립니다. 주소창의 위치 권한을 허용하면 가까운 순으로 볼 수 있어요.",
+   "btn": true
+  },
+  "390": {
+   "modal": true,
+   "msg": "위치 권한이 거부되어 기본 순서로 보여드립니다. 주소창의 위치 권한을 허용하면 가까운 순으로 볼 수 있어요.",
+   "btn": true
+  }
+ },
+ "overflow": []
+}

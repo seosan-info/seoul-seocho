@@ -1,0 +1,195 @@
+127.0.0.1 - - [13/Dec/2026 09:45:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:37] "GET /banner.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:37] "GET /data-clinic.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:37] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:49] "GET /guide/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:49] "GET /guide/dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:49] "GET /guide/dong/seocho-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:49] "GET /guide/dong/bangbae-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/dong/banpo-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/dong/jamwon-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/dong/yangjae-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/hospital/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/mart/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/sports/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/kids/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/trip/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/event/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/deal/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:50] "GET /guide/bus/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /sitemap.xml HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /robots.txt HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /data-clinic.js HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54308)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /banner.jpg HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54314)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /og.jpg HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54318)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] code 404, message File not found
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /.nojekyll HTTP/1.1" 404 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /banner.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /data-clinic.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:45:51] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/dong/seocho-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/dong/bangbae-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/dong/banpo-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/dong/jamwon-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/dong/yangjae-dong/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/hospital/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/mart/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:03] "GET /guide/sports/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /guide/kids/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /guide/trip/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /guide/event/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /guide/deal/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /guide/bus/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /sitemap.xml HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /robots.txt HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /data-clinic.js HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /banner.jpg HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51068)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /og.jpg HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51072)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 09:46:04] code 404, message File not found
+127.0.0.1 - - [13/Dec/2026 09:46:04] "GET /.nojekyll HTTP/1.1" 404 -
