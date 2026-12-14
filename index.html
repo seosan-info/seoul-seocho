@@ -1835,6 +1835,8 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
 <script>
 </script>
 <script src="./data/site.js"></script>
+<script src="./data/kids-1.js"></script>
+<script src="./data/kids-2.js"></script>
 <script>
 const ROUTE_NOS = ["6","33","50","51","52","53","55","57","60","S1","S2","100","101","103","200","210","220","231","240","241","250","3-1","300","310","311","315","330","331","332","333","340","341","342","350","351","357","370","375","380","382","390","395","810","811","누리1","누리2","누리3","누리4","반디1","반디2","반디3","반디4","100출","3100","33-1","3330","3500","4103","4500","8106","8109","9000","9003","9004","9007","9200","9300","9400","9407","9507","9607","9800","G8110","M4102","반디1-1","720-1A","9000-1","9000(예약)","G8110(예약)","M4102(예약)"];
 /* ── 서울남부터미널 출발 시외·고속·공항 (2026. 12. 1. 확인) ─────
@@ -1864,6 +1866,7 @@ const BUS = {"city":[{"no":"405","type":"간선","dest":"염곡동 → 시청앞
 const TERM_NOTE = "<div class=\"termnote\"><b>서초구 지하철역</b><p>서초구에 있는 지하철역과 환승 노선입니다. 첫차·막차 시각과 출입구 안내는 역별로 다르므로 서울교통공사·서울시메트로9호선·네오트랜스 안내에서 확인하세요.</p><div style=\"overflow-x:auto;margin-top:8px\"><table style=\"border-collapse:collapse;width:100%;font-size:13px\"><thead><tr><th style=\"text-align:left;padding:5px 8px;border-bottom:1px solid #e3e7e1\">노선</th><th style=\"text-align:left;padding:5px 8px;border-bottom:1px solid #e3e7e1\">역</th><th style=\"text-align:left;padding:5px 8px;border-bottom:1px solid #e3e7e1\">환승·안내</th></tr></thead><tbody><tr><td>2호선</td><td>교대</td><td>3호선 환승</td></tr><tr><td>2호선</td><td>서초</td><td>—</td></tr><tr><td>2호선</td><td>방배</td><td>—</td></tr><tr><td>3호선</td><td>교대</td><td>2호선 환승</td></tr><tr><td>3호선</td><td>남부터미널</td><td>서울남부터미널 연결</td></tr><tr><td>3호선</td><td>양재</td><td>신분당선 환승</td></tr><tr><td>3호선</td><td>잠원</td><td>—</td></tr><tr><td>7호선</td><td>내방</td><td>—</td></tr><tr><td>7호선</td><td>반포</td><td>—</td></tr><tr><td>7호선</td><td>고속터미널</td><td>3·9호선 환승</td></tr><tr><td>9호선</td><td>구반포</td><td>—</td></tr><tr><td>9호선</td><td>신반포</td><td>—</td></tr><tr><td>9호선</td><td>사평</td><td>—</td></tr><tr><td>9호선</td><td>고속터미널</td><td>3·7호선 환승</td></tr><tr><td>신분당선</td><td>양재</td><td>3호선 환승</td></tr><tr><td>신분당선</td><td>양재시민의숲</td><td>—</td></tr><tr><td>신분당선</td><td>청계산입구</td><td>—</td></tr></tbody></table></div></div>";
 const B_NOTE_CITY = "카카오맵 버스 검색(2026-12-13)에서 서초역 반경 1km에 잡힌 서울 간선·지선·마을·광역·공항 노선 목록입니다. 첫차·막차와 배차 간격은 서울시 버스정보(bus.seoul.go.kr)에서 확인하세요.";
 const B_SRC_CITY = "카카오맵 버스(서초역 주변 노선) · 서울시 버스정보 · 2026-12-13";
+window.SITE_DATA.kids = [].concat(window.SITE_KIDS_1 || [], window.SITE_KIDS_2 || []);
 const DATA = window.SITE_DATA;;
 /* 병의원·약국은 공통 구조에 맞춰 data-clinic.js 로 분리했다. 먼저 합쳐 화면에 쓴다. */
 if (window.SEOCHO_CLINIC && window.SEOCHO_CLINIC.length){

@@ -217,9 +217,23 @@ def _load_external(repo: Path) -> dict:
             js = p.read_text(encoding="utf-8")
             name = "SITE_DATA"
             try:
-                return _extract_object(js, name)
+                obj = _extract_object(js, name)
             except Exception:
-                pass
+                obj = None
+            if isinstance(obj, dict):
+                # 2MB 초과분으로 나눈 kids-1.js…kids-N.js(window.SITE_KIDS_N) 를 이어 붙인다.
+                kids = []
+                for kp in sorted((repo / "data").glob("kids-*.js")):
+                    var = "window.SITE_" + kp.stem.replace("-", "_").upper()
+                    try:
+                        arr = _extract_array(kp.read_text(encoding="utf-8"), var)
+                    except Exception:
+                        arr = None
+                    if arr:
+                        kids += arr
+                if kids:
+                    obj["kids"] = kids
+                return obj
     out = {}
     meta = rd("meta.json")
     if isinstance(meta, dict):
