@@ -143,7 +143,7 @@ def dong_slug(name: str) -> str:
 
 # ────────────────────────────────────────────────────────── DATA 파싱
 def _extract_object(src: str, marker: str = "const DATA"):
-    i = src.index(marker)
+    i = src.rfind(marker)
     start = src.index("{", src.index("=", i))
     depth = 0
     instr = False
@@ -198,9 +198,72 @@ def _extract_array(src: str, varname: str):
     return None
 
 
+
+
+def _load_external(repo: Path) -> dict:
+    """index.html 인라인 DATA 가 외부 파일로 빠진 사이트(2026-12-14 경량화) 대응."""
+    def rd(name):
+        p = repo / "data" / name
+        if not p.is_file():
+            return None
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+
+    for rel in ("data/site.js", "data/data-main.js"):
+        p = repo / rel
+        if p.is_file():
+            js = p.read_text(encoding="utf-8")
+            name = "SITE_DATA"
+            try:
+                return _extract_object(js, name)
+            except Exception:
+                pass
+    out = {}
+    meta = rd("meta.json")
+    if isinstance(meta, dict):
+        out["meta"] = meta.get("meta") if isinstance(meta.get("meta"), dict) else meta
+    places = rd("places.json")
+    if isinstance(places, dict):
+        places = places.get("places") or places.get("items") or []
+    if not isinstance(places, list):
+        places = []
+    for extra in ("places-2.json", "places-3.json", "places-4.json", "rest.json"):
+        v = rd(extra)
+        if isinstance(v, dict):
+            v = v.get("places") or v.get("rest") or v.get("items") or []
+        if isinstance(v, list):
+            places = places + v
+    out["places"] = places
+    for key, fname in (("kids", "kids.json"), ("kids", "kids-1.json"), ("kids", "kids-2.json"),
+                       ("parks", "parks.json"), ("events", "events.json"),
+                       ("deals", "deals.json"), ("bus", "bus.json"), ("bus", "bus-data.json")):
+        v = rd(fname)
+        if v is None:
+            continue
+        if isinstance(v, dict):
+            v = v.get(key) or v.get("items") or v.get("places") or []
+        if isinstance(v, list):
+            out[key] = (out.get(key) or []) + v
+    return out
+
+
 def load_data(repo: Path) -> dict:
     src = (repo / "index.html").read_text(encoding="utf-8")
-    data = _extract_object(src)
+    try:
+        data = _extract_object(src) if "const DATA" in src else None
+    except Exception:
+        data = None
+    if not isinstance(data, dict) or not data.get("places"):
+        ext = _load_external(repo)
+        if ext:
+            if isinstance(data, dict):
+                for k, v in ext.items():
+                    if not data.get(k):
+                        data[k] = v
+            else:
+                data = ext
     # 병의원 데이터가 별도 파일로 분리된 사이트(iksan, jeongeup 등) 병합
     for m in re.finditer(r'<script src="([^"]*data-[^"]+\.js)"', src):
         f = repo / m.group(1)
@@ -281,7 +344,6 @@ BAND_LABEL = OrderedDict(
     [
         ("1h", "차로 1시간 이내"),
         ("2h", "차로 1시간 ~ 2시간"),
-        ("3h", "차로 2시간 ~ 3시간"),
     ]
 )
 
@@ -837,7 +899,7 @@ def build_guide_home(site: Site, tabs: list):
     total = sum(site.tabs[k] for k in ("hospital", "mart", "sports", "kids", "trip"))
     body = [f'<ul class="sum">']
     body.append(f'<li>병의원·약국 <b>{fmt(site.tabs["hospital"])}곳</b> · 마트·편의 <b>{fmt(site.tabs["mart"])}곳</b> · 운동·체육 <b>{fmt(site.tabs["sports"])}곳</b> · 놀이터·키즈 <b>{fmt(site.tabs["kids"])}곳</b></li>')
-    body.append(f'<li>아이 나들이 <b>{fmt(site.tabs["trip"])}곳</b> (차로 3시간 안) · 축제·공연·전시 <b>{fmt(site.tabs["event"])}건</b> · 할인 브랜드 <b>{fmt(site.tabs["deal"])}개</b></li>')
+    body.append(f'<li>아이 나들이 <b>{fmt(site.tabs["trip"])}곳</b> (차로 2시간 안) · 축제·공연·전시 <b>{fmt(site.tabs["event"])}건</b> · 할인 브랜드 <b>{fmt(site.tabs["deal"])}개</b></li>')
     body.append("</ul>")
     body.append(f'<p class="note">사이트에 수록된 장소·행사 <b>{fmt(total)}곳</b>을 주제별로 나눠 정리했습니다. 목록을 누르면 이름·주소·전화·영업시간까지 한 번에 볼 수 있습니다.</p>')
     body.append("<h2>주제별 목록</h2>")
@@ -950,7 +1012,7 @@ TAB_INTRO = {
     "mart": "{label} 마트·편의점·생활용품 매장",
     "sports": "{label} 헬스·요가·골프·태권도·공공체육 시설",
     "kids": "{label} 근린공원·놀이터·키즈카페",
-    "trip": "{label}에서 차로 3시간 안 아이 나들이",
+    "trip": "{label}에서 차로 2시간 안 아이 나들이",
     "event": "{label} 근처 축제·공연·전시 일정",
     "deal": "{label} 매장에서 쓸 수 있는 할인·이벤트",
     "bus": "{label} 시내버스·시외버스 시간표",
@@ -1038,11 +1100,11 @@ def build_kids_page(site: Site, tabs: list):
 def build_trip_page(site: Site, tabs: list):
     path = "guide/trip/"
     items = site.kids
-    title = f"{site.label} 아이랑 갈만한곳 — 나들이·실내 체험 {fmt(len(items))}곳 (차로 3시간 안) | {site.label} 생활정보"
-    desc = (f"{site.label} 아이랑 갈 만한 곳 {fmt(len(items))}곳 — 기준점에서 차로 3시간 안. "
-            f"1시간 이내 {fmt(len([k for k in items if k.get('band')=='1h']))}곳, 1~2시간 {fmt(len([k for k in items if k.get('band')=='2h']))}곳, 2~3시간 {fmt(len([k for k in items if k.get('band')=='3h']))}곳을 권역별로 정리했습니다.")
-    h1 = f"{site.label}에서 차로 3시간 안 아이 나들이 {fmt(len(items))}곳"
-    lead = f"{site.label} 기준으로 차로 1시간·2시간·3시간 안에 닿는 아이 나들이 장소 {fmt(len(items))}곳입니다. 요금과 운영시간, 실내·야외 여부를 함께 적었습니다."
+    title = f"{site.label} 아이랑 갈만한곳 — 나들이·실내 체험 {fmt(len(items))}곳 (차로 2시간 안) | {site.label} 생활정보"
+    desc = (f"{site.label} 아이랑 갈 만한 곳 {fmt(len(items))}곳 — 기준점에서 차로 2시간 안. "
+            f"1시간 이내 {fmt(len([k for k in items if k.get('band')=='1h']))}곳, 1~2시간 {fmt(len([k for k in items if k.get('band')=='2h']))}곳을 권역별로 정리했습니다.")
+    h1 = f"{site.label}에서 차로 2시간 안 아이 나들이 {fmt(len(items))}곳"
+    lead = f"{site.label} 기준으로 차로 1시간·2시간 안에 닿는 아이 나들이 장소 {fmt(len(items))}곳입니다. 요금과 운영시간, 실내·야외 여부를 함께 적었습니다."
     body = []
     for band, blabel in BAND_LABEL.items():
         arr = [k for k in items if k.get("band") == band]
