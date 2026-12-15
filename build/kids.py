@@ -126,8 +126,23 @@ def main():
         out.append(item)
     order = {'1h': 0, '2h': 1, '3h': 2}
     out.sort(key=lambda z: (order[z['band']], z['min'], z['n']))
-    json.dump(out, open(os.path.join(BASE, 'data', 'kids_raw.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, separators=(',', ':'))
+    # 2MB 분할(2026-12-16) — kids_raw.json + kids_raw-2.json … 로 나눠 쓴다.
+    import glob as _glob
+    for _old in _glob.glob(os.path.join(BASE, 'data', 'kids_raw-*.json')):
+        os.remove(_old)
+    _LIMIT = 1300000
+    _parts, _cur, _size = [], [], 2
+    for _it in out:
+        _b = len(json.dumps(_it, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) + 1
+        if _cur and _size + _b > _LIMIT:
+            _parts.append(_cur); _cur, _size = [], 2
+        _cur.append(_it); _size += _b
+    if _cur:
+        _parts.append(_cur)
+    for _i, _chunk in enumerate(_parts, 1):
+        _name = 'kids_raw.json' if _i == 1 else 'kids_raw-%d.json' % _i
+        with open(os.path.join(BASE, 'data', _name), 'w', encoding='utf-8') as _fh:
+            json.dump(_chunk, _fh, ensure_ascii=False, separators=(',', ':'))
     from collections import Counter
     print('kept', len(out), Counter(z['band'] for z in out))
     print('seocho-local', sum(1 for z in out if '서초구' in (z['region'] or '')))

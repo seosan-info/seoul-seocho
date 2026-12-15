@@ -9,6 +9,19 @@ OUT = BASE
 DATA = os.path.join(BASE, 'data')
 J = lambda p: json.load(open(os.path.join(DATA, p), encoding='utf-8'))
 
+
+def JR(p):
+    """2MB 분할 샤드(kids_raw.json + kids_raw-2.json …)를 순서대로 이어 붙여 읽는다(2026-12-16)."""
+    import glob, re as _re
+    base = p[:-5]
+    files = [p] + sorted(glob.glob(os.path.join(DATA, base + '-[0-9]*.json')),
+                         key=lambda x: int(_re.search(r'-(\d+)\.json$', x).group(1)))
+    out = []
+    for f in files:
+        v = json.load(open(f, encoding='utf-8'))
+        out = out + v if isinstance(v, list) else v
+    return out
+
 KIDS_CAP = {'1h': 780, '2h': 380, '3h': 220}
 
 CURATE = {
@@ -34,7 +47,7 @@ ALLOW = ('서울', '인천', '경기', '강원', '충북',
          '청주', '충주', '제천', '음성', '진천', '증평', '괴산', '보은', '옥천', '영동', '단양')
 
 def kids():
-    src = [k for k in J('kids_raw.json') if any(t in (k.get('region') or '') for t in ALLOW)]
+    src = [k for k in JR('kids_raw.json') if any(t in (k.get('region') or '') for t in ALLOW)]
     # 서초구 안(같은 지역) 우선, 밴드별 가까운 순
     out = []
     for band in ('1h', '2h', '3h'):
