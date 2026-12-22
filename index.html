@@ -2243,6 +2243,31 @@ function statTab(tab){
   }catch(e){}
 }
 
+/* ── 평균 체류시간 통계 (dwell_sec·dwell_cnt) ─────────────────────────
+   페이지를 떠날 때(visibilitychange hidden·pagehide) 머문 초를 1회만 누적한다.
+   기존 방문 집계와 같은 statOff() 제외 조건(?notrack=1·webdriver·file:)을 따르고,
+   1초 미만은 보내지 않으며 1800초를 넘으면 1800초로 자른다. */
+var dwellStart = Date.now();
+var dwellSent = false;
+function statDwell(){
+  try{
+    if (dwellSent) return;
+    dwellSent = true;
+    if (statOff()) return;
+    var sec = Math.round((Date.now() - dwellStart) / 1000);
+    if (!(sec >= 1)) return;
+    if (sec > 1800) sec = 1800;
+    var o = {};
+    o['total/dwell_sec'] = {'.sv':{increment:sec}};
+    o['total/dwell_cnt'] = {'.sv':{increment:1}};
+    o['daily/' + statDay() + '/dwell_sec'] = {'.sv':{increment:sec}};
+    o['daily/' + statDay() + '/dwell_cnt'] = {'.sv':{increment:1}};
+    statSend(o);
+  }catch(e){}
+}
+try{ document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') statDwell(); }); }catch(e){}
+try{ window.addEventListener('pagehide', statDwell); }catch(e){}
+
 const el = {
   q: document.getElementById('q'),
   clear: document.getElementById('clear'),
