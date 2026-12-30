@@ -3,9 +3,9 @@
 서울특별시 서초구(법정동 서초·잠원·반포·방배·양재·우면·내곡·신원·염곡·원지동) 생활정보를 한 장에 모은 정적 사이트입니다.
 `seosan-info` 공통 구조(9개 탭 · 2026-12-12 슬림 UI · 쿠팡 `intent://` 미사용 원본 링크)를 따릅니다.
 
-- 주소(개통 후): `https://seosan-info.github.io/seoul-seocho/`
+- 주소(개통 후): `https://today-local.com/seoul-seocho/`
 - 상단 허브: `/seoul/?me=1` (서울 통합생활정보)
-- 맨 위 띠배너: `https://seosan-info.github.io/hotdeal/` (`data-hotdeal-topbar="1"`)
+- 맨 위 띠배너: `https://today-local.com/hotdeal/` (`data-hotdeal-topbar="1"`)
 
 ## 탭과 수록량 (2026-12-13 기준)
 

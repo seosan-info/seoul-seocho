@@ -165,8 +165,8 @@ def main():
 
     # 상단 허브 → 서울 통합생활정보
     tpl = tpl.replace('href="/gyeonggi/?me=1"', 'href="/seoul/?me=1"')
-    tpl = tpl.replace('data-hub-back="https://seosan-info.github.io/gyeonggi/"',
-                      'data-hub-back="https://seosan-info.github.io/seoul/"')
+    tpl = tpl.replace('data-hub-back="https://today-local.com/gyeonggi/"',
+                      'data-hub-back="https://today-local.com/seoul/"')
 
     # 제목·설명·키워드
     n_place = meta['n_place']
